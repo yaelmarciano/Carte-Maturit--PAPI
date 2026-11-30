@@ -114,7 +114,7 @@ if not gdf_papi_mat.empty:
         name="PAPI Mature (phase 3) - Vert",
         style_function=style_papi_mat,
         tooltip=folium.GeoJsonTooltip(fields=fields_to_show, aliases=aliases_to_show, localize=True),
-        popup=folium.GeoJsonPopup(fields=files_to_show, aliases=aliases_to_show, localize=True, labels=True),
+        popup=folium.GeoJsonPopup(fields=fields_to_show, aliases=aliases_to_show, localize=True, labels=True),
     ).add_to(m)
 
 folium.LayerControl(position="topright", collapsed=False).add_to(m)
