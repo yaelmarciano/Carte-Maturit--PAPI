@@ -33,7 +33,7 @@ def load_data():
     df_unique = df_excel.drop_duplicates(subset=['Code INSEE'], keep='first').copy()
 
     print("2. Chargement du fichier géographique...")
-    with gzip.open("communes-100m.geojson (1).gz", "rb") as f:
+    with gzip.open("communes-100m.geojson.gz", "rb") as f:
         gdf_communes = gpd.read_file(f)
 
     if gdf_communes.crs is not None:
