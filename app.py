@@ -9,12 +9,22 @@ from streamlit_folium import st_folium
 
 # Configuration de la page Streamlit (mode large)
 st.set_page_config(
-    page_title="Carte Interactive - Maturité des PAPI",
+    page_title="Carte interactive des phases de maturité des PAPI",
     layout="wide"
 )
 
-st.title("🗺️ Carte interactive de maturité des PAPI")
-st.write("Visualisation des communes et de leur niveau de maturité PAPI.")
+# --- EN-TÊTE ET LÉGENDE ---
+st.title("Carte interactive des phases de maturité des PAPI à l'échelle communale")
+st.subheader("Sources : Géorisques & Contours administratifs des communes (IGN)")
+
+st.markdown("""
+Cette carte recense les communes couvertes par un Programme d'Actions de Prévention des Inondations (PAPI) selon les données **Géorisques**, en précisant pour chaque commune (et code INSEE) le nom du dispositif, son année de déploiement et sa phase d'avancement. *Lorsqu'une commune est couverte par plusieurs PAPI, seule la phase de maturité la plus avancée est retenue.*
+
+**Légende des phases de maturité :**
+* 🔴 **Rouge / Orange — PEP (Phase 1) :** Programme d'Études Préalables (diagnostic et élaboration de la stratégie).
+* 🔵 **Bleu — Premier PAPI (Phase 2) :** Premier programme d'actions opérationnel mis en œuvre sur le territoire.
+* 🟢 **Vert — PAPI Mature (Phase 3) :** PAPI renouvelé ou consolidé (démarche de prévention aboutie et pérenne).
+""")
 
 # Chargement et traitement des données (optimisé avec le cache pour aller plus vite)
 @st.cache_data
@@ -93,7 +103,7 @@ aliases_to_show = ["Commune :", "Code INSEE :", "Caisse Régionale :", "PAPI :",
 if not gdf_pep.empty:
     folium.GeoJson(
         gdf_pep,
-        name="PEP (phase 1) - Orange",
+        name="PEP (phase 1) - Rouge/Orange",
         style_function=style_pep,
         tooltip=folium.GeoJsonTooltip(fields=fields_to_show, aliases=aliases_to_show, localize=True),
         popup=folium.GeoJsonPopup(fields=fields_to_show, aliases=aliases_to_show, localize=True, labels=True),
